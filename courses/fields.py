@@ -14,7 +14,7 @@ class OrderField(models.PositiveIntegerField):
                     # filter by objects with the same field
                     # for the fields in "for_fields"
                     query = {
-                        field: getattr(model_instance, fields)
+                        field: getattr(model_instance, field)
                         for field in self.for_fields
                     }
                     qs = qs.filter(**query)
